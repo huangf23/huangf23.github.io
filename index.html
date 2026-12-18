@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>huangf23 · 个人学术主页</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e49;--paper:#faf9f4;--accent:#dd592f;--rule:#d5d9d8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+header,main,footer{width:min(86%,1230px);margin:auto}
+header,nav,footer,.brand,a,button,summary,.label{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--rule)}
+a,button,summary{cursor:pointer;color:inherit;text-decoration:none;transition:color .2s}
+a:hover,button:hover,summary:hover{color:var(--accent)}
+button{border:0;background:none;padding:0;font:inherit;gap:7px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand{font:bold 25px Georgia;letter-spacing:-1px;gap:12px}
+.brand svg{width:40px;height:40px;stroke-width:2.6}
+nav{gap:clamp(20px,3vw,48px);font-size:15px}
+nav a:first-child{position:relative}
+nav a:first-child:after{content:"";position:absolute;bottom:-9px;width:100%;height:2px;background:var(--accent)}
+nav button{border-left:1px solid var(--rule);padding-left:25px}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(470px,40vw,590px);border-bottom:1px solid var(--rule)}
+canvas{position:absolute;width:65%;height:92%;right:-3%;bottom:0;z-index:-1}
+.label{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:2.6px;gap:14px}
+.label:before{content:"";background:var(--accent);width:36px;height:2px}
+h1{font:normal clamp(76px,8.1vw,122px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em;margin:20px 0 24px}
+h1 span{color:var(--accent)}
+p{color:#45596a;margin:0}
+.intro p{font-size:clamp(16px,1.28vw,19px);line-height:1.9;max-width:37vw}
+.github{margin-top:32px;border-radius:6px;color:white;background:var(--ink);gap:12px;padding:12px 21px;width:fit-content;font-weight:500}
+.github:hover{background:#235177;color:white}
+.github svg:last-child{margin-left:10px;width:17px}
+h2{font:600 27px/1.35 Georgia,"Songti SC","SimSun",serif;margin:42px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;margin-bottom:65px}
+details{padding:4px 10% 6px;border-left:1px solid var(--rule)}
+details:first-child{padding-left:0;border:0}
+details:last-child{padding-right:0}
+summary{list-style:none;gap:18px;font-weight:600;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:36px;height:36px;stroke-width:1.25}
+small,footer{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#617384}
+small{display:block;letter-spacing:.5px}
+summary:after{content:"+";margin-left:auto;font:26px Georgia;color:#677a88}
+details[open] summary:after{content:"−";color:var(--accent)}
+details p{margin:18px 0 0;font-size:15px}
+footer{border-top:1px solid var(--rule);padding:22px 0 32px}
+@media(max-width:850px){
+header{height:72px}nav a{display:none}
+.hero{display:block;padding-top:54px}
+.intro p{max-width:100%}
+canvas{position:relative;display:block;right:auto;width:110%;margin:-30px -5% 0;height:48vw}
+.grid{display:block;margin-bottom:32px}
+details,details:first-child{padding:20px 0;border:0;border-top:1px solid var(--rule)}
+h2{margin:30px 0 18px}h1{font-size:17vw}
+.github{margin-top:22px}
+}
+</style>
+<header id="top">
+<a href="#top" class="brand"><svg viewBox="0 0 40 40"><path d="M4 31 17 7l13 24H4Zm12 0L28 12l10 19H16Z"/><circle cx="6" cy="10" r="3.5" fill="#dd592f" stroke="none"/></svg>huangf23</a>
+<nav><a href="#top" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#papers" data-en="Publications">论文发表</a><a href="#projects" data-en="Projects">项目</a>
+<button id="language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro"><div class="label">ACADEMIC HOMEPAGE</div>
+<h1>huangf23<span>.</span></h1>
+<p data-en="Welcome to my academic homepage.">欢迎来到我的个人学术主页。</p>
+<p data-en="Here I share my research, publications and projects.">这里分享我的研究、论文与项目。</p>
+<a class="github" href="https://github.com/huangf23"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3 3 3.5 1 8.7-4.3 9.3.5.4.8 1.2.8 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<canvas aria-hidden="true"></canvas>
+</section>
+<h2 data-en="Academic profile">学术档案</h2>
+<div class="grid">
+<details id="research"><summary><svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(45 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(-45 16 16)"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg><span data-en="Research interests">研究方向<small>Research</small></span></summary><p data-en="Research topics will be added soon.">研究主题与简介待更新。</p></details>
+<details id="papers"><summary><svg viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6v20q8-2 14 2 6-4 14-2V6q-8-2-14 2v20M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg><span data-en="Publications">论文发表<small>Publications</small></span></summary><p data-en="No publications listed yet.">暂未收录论文。</p></details>
+<details id="projects"><summary><svg viewBox="0 0 32 32"><path d="M2 8V6h11l3 4h14v16H2V8Zm0 6h28"/></svg><span data-en="Projects">科研项目<small>Projects</small></span></summary><p data-en="No projects listed yet.">暂未收录项目。</p></details>
+</div>
+</main>
+<footer>© 2026 huangf23<a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio
+ canvas.width=w*d; canvas.height=h*d
+ ctx.scale(d,d)
+ ctx.fillStyle='#e3673e'
+ ctx.beginPath();ctx.arc(w*.727,h*.264,w*.079,0,Math.PI*2);ctx.fill()
+ const {sin,exp}=Math
+ for(let layer=0;layer<3;layer++){
+  const color=['#7998ad','#39698d','#103f66'][layer]
+  ctx.strokeStyle=color;ctx.lineWidth=.82
+  for(let i=0;i<=100;i++){
+   const t=i/68
+   ctx.beginPath()
+   for(let j=0;j<=700;j++){
+    const x=j/700,u=x+t*.115
+    const peak=(a,b)=>exp(-(((u-a)/b)**2))
+    const y=[.66-.3*peak(.68,.19)-.12*peak(.41,.12)-.14*peak(.96,.12),
+    .75-.39*peak(.48,.15)-.24*peak(.8,.18),
+    .89-.19*peak(.38,.19)-.42*peak(.93,.22)][layer]
+    const ripple=.043*sin(u*16+layer+t*3)+.021*sin(u*36+t*3)+.009*sin(u*83+t*4)+.004*sin(u*163)
+    ctx.lineTo(x*w,h*(y+ripple+.32*t+.068*sin(9*x+layer*2+5*t)*t))
+   }
+   ctx.fillStyle="#faf9f4";ctx.lineTo(w+2,h*2);ctx.lineTo(-2,h*2)
+   ctx.fill();ctx.stroke()
+  }
+ }
+ ctx.globalCompositeOperation='destination-in'
+ for(const gradient of [ctx.createLinearGradient(0,0,w,0),ctx.createLinearGradient(0,h,0,0)]){
+  gradient.addColorStop(0,'transparent');gradient.addColorStop(.22,'black')
+
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h)
+ }
+ ctx.globalCompositeOperation='source-over'
+}
+new ResizeObserver(draw).observe(canvas)
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{
+ const target=document.querySelector(a.hash)
+ if(target.matches('details'))target.open=true
+})
+if(location.hash)document.getElementById(location.hash.slice(1))?.setAttribute('open','')
+const items=document.querySelectorAll('[data-en]')
+items.forEach(el=>el.dataset.zh=el.innerHTML)
+function setLanguage(en){
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.title='huangf23 · '+(en?'Academic Homepage':'个人学术主页')
+ items.forEach(el=>el.innerHTML=en?el.dataset.en:el.dataset.zh)
+}
+document.querySelector('#language').onclick=()=>setLanguage(document.documentElement.lang!=='en')
+</script>
+</html>
+
