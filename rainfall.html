@@ -1,41 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>预报到了暴雨，为什么还会漏掉风险？</title>
-<link rel="stylesheet" href="site.css">
-<style>@media(max-width:530px){header .brand{font-size:18px;gap:5px}header .brand svg{width:26px}header{gap:6px;font-size:13px}header button{gap:3px}}
-main{max-width:720px;padding:clamp(36px,6vw,85px) 0}
-main h1,html:lang(en) main h1{font-size:clamp(30px,4vw,48px);line-height:1.35;letter-spacing:0}
-main p{font-size:18px;line-height:1.95;margin:1.3em 0}
-main a{display:inline;color:#a54020}
-main time{font-size:16px}
-</style>
-<header id="top">
-<a href="index.html" class="brand"><svg viewBox="0 0 40 40"><path d="M4 31 17 7l13 24H4Zm12 0L28 12l10 19H16Z"/><circle cx="6" cy="10" r="3.5" fill="#dd592f" stroke="none"/></svg>Feng Huang</a>
-<a href="index.html#blog" data-en="← Blog">← 返回博客</a>
-<button id="language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button>
-</header>
-<main>
-<time datetime="2026-12-18">2026.12.18</time>
-<h1 data-en="A storm was forecast. How could the risk still be missed?">预报到了暴雨，为什么还会漏掉风险？</h1>
-<p data-en="Imagine two forecasts for the same district. Both predict 100 mm of rain over six hours. One spreads the rain evenly. The other puts 70 mm in the first hour. If you were deciding when to send a crew to an underpass, would you make the same call?">假设有两份预报，都说某片城区将在六小时内降雨 100 毫米。一份预报说雨量分布均匀，另一份说第一小时就会下 70 毫米。如果你负责安排人员到下穿通道值守，会在同一时间派人出发吗？</p>
-<p data-en="Suppose the second forecast turns out to be right. Both got the total exactly right, but only one identified the most intense hour. An evaluation based on the six-hour total alone would give them the same score.">假如实际降雨与第二份预报一致，两份预报的总雨量误差都是零，却只有一份抓住了雨势最强的时段。只看六小时累计雨量，就看不出这一区别。</p>
-<p data-en="This hypothetical example illustrates a question we explored in our ISCRAM 2026 paper. We used past extreme rainfall events to examine how well GraphCast, FuXi and AIFS detected dangerous rainfall. Two questions matter here. How close was the predicted peak to the observed peak? How often did the forecast miss a threshold crossing or raise a false alarm?">这个假设的例子引出了我们在 ISCRAM 2026 论文中讨论的问题。我们用历史极端降水事件检验了 GraphCast、FuXi 和 AIFS 的表现，关注两个问题。预报的降雨峰值与实测值相差多少？以某个雨量阈值为界，模型又有多少次漏报和误报？</p>
-<p data-en="For someone responsible for that underpass, a useful question to ask of a forecast is whether it identified the hour when the crew would be needed most.">回到那条下穿通道，值守人员拿到预报时，最想知道的或许是：最需要人手的那一小时，预报抓住了吗？</p>
-<a href="https://doi.org/10.59297/sfbr7n23" data-en="Read the ISCRAM 2026 paper ↗">阅读 ISCRAM 2026 论文 ↗</a>
-</main>
-<footer>© 2026 Feng Huang<a href="index.html#blog" data-en="← Blog">← 返回博客</a></footer>
-<script>
-const items=document.querySelectorAll('[data-en]')
-items.forEach(el=>el.dataset.zh=el.innerHTML)
-function setLanguage(en){
- try{sessionStorage.setItem('language',en?'en':'zh')}catch{}
- document.documentElement.lang=en?'en':'zh-CN'
- document.title=en?'A storm was forecast. How could the risk still be missed?':'预报到了暴雨，为什么还会漏掉风险？'
- items.forEach(el=>el.innerHTML=en?el.dataset.en:el.dataset.zh)
-}
-document.querySelector('#language').onclick=()=>setLanguage(document.documentElement.lang!=='en')
-try{if(sessionStorage.getItem('language')==='en')setLanguage(true)}catch{}
-</script>
-</html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=blog/rainfall.html">
+<title>黄冯的博客</title>
+<a href="blog/rainfall.html">阅读原文 →</a></html>

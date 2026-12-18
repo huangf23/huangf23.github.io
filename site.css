@@ -41,7 +41,7 @@ h3{font:600 19px/1.55 Georgia,"Microsoft YaHei",serif;margin:0 0 6px}
 h3 a{display:inline}
 article p{font-size:15px}
 .venue{color:#576f82;font-style:italic;margin-top:4px}
-#blog article{grid-template-columns:max(160px,17%) 1fr}
+
 #awards{margin-bottom:48px}
 #education article{grid-template-columns:max(160px,17%) 1fr}
 .history{margin-top:6px;font-size:14px;color:#596f80}

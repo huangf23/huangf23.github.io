@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+:root{--ink:#132e49;--rust:#ae4325;--line:#ced6d6}
+body{background:#faf9f4;color:var(--ink);margin:auto;width:min(88%,1040px);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover,.entry:hover h3,.read,.back,.post a{color:var(--rust)}
+header,nav,footer,.logo,button,.label{display:flex;align-items:center}
+header,footer{justify-content:space-between;font-size:15px}
+header{height:84px;border-bottom:1px solid var(--line)}
+.logo{font:bold 24px Georgia;gap:10px;letter-spacing:-1px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px}
+.logo svg{width:37px;stroke-width:2.6}
+nav{gap:22px}
+button{border:0;background:none;font:inherit;gap:7px;padding-left:20px;border-left:1px solid var(--line)}
+.mast{padding:64px 0 56px}
+.label,.meta{font:600 13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:2px;color:var(--rust)}
+.label:before{content:"";height:2px;width:32px;background:#dd592f;margin-right:12px}
+h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);margin:14px 0}
+h2{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h3{font-size:clamp(25px,2.55vw,33px);margin:14px 0}
+p{color:#465e70;margin:0}
+.mast p{font-size:18px}
+.entry{display:grid;grid-template-columns:37% 1fr;gap:5%;padding:34px 0 58px;align-items:center}
+img{width:100%;height:auto;border-radius:4px}
+.meta,time{font:15px Georgia,"Microsoft YaHei",serif;letter-spacing:.3px;color:#526878}
+.meta span{color:var(--rust)}
+.read{display:inline-block;margin-top:24px;font-weight:600}
+footer{margin-top:auto;border-top:1px solid var(--line);padding:24px 0;color:#526878;font-size:14px}
+.post{width:min(100%,720px);margin:48px auto 70px}
+.post time{display:block;margin:40px 0 12px}
+.post h1{font-size:clamp(30px,4vw,46px)}
+.post p{font-size:18px;line-height:1.95;margin:1.3em 0;color:#273f53}
+.post a:hover{text-decoration:underline}
+@media(max-width:720px){
+.entry{display:block;padding-top:22px}
+.meta{margin-top:16px}
+.mast{padding:38px 0}
+.mast p{font-size:16px}
+header{height:70px;font-size:13px}
+.logo{font-size:18px;gap:4px}
+.logo svg{width:26px}
+nav{gap:9px}
+button{padding:0 0 0 8px;gap:3px}
+footer{font-size:12px}
+}
+@media(max-width:365px){button svg{display:none}}
+@media(max-width:380px){.post h1{font-size:7.8vw}}
