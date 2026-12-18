@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{--ink:#132e49;--paper:#faf9f4;--accent:#dd592f;--rule:#d5d9d8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+header,main,footer{width:min(86%,1230px);margin:auto}
+header,nav,footer,.brand,a,button,.label{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--rule)}
+a,button{cursor:pointer;color:inherit;text-decoration:none;transition:color .2s}
+a:hover,button:hover{color:var(--accent)}
+button{border:0;background:none;padding:0;font:inherit;gap:7px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand{font:bold 25px Georgia;letter-spacing:-1px;gap:12px}
+.brand svg{width:40px;height:40px;stroke-width:2.6}
+nav{gap:clamp(20px,3vw,48px);font-size:15px}
+nav a{position:relative}
+nav a.active:after{content:"";position:absolute;bottom:-9px;width:100%;height:2px;background:var(--accent)}
+nav button{border-left:1px solid var(--rule);padding-left:25px}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(470px,40vw,590px);border-bottom:1px solid var(--rule)}
+canvas{position:absolute;width:65%;height:92%;right:-3%;bottom:0;z-index:-1}
+.label{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:2.6px;gap:14px}
+.label:before{content:"";background:var(--accent);width:36px;height:2px}
+h1{font:normal clamp(76px,8.1vw,122px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em;margin:20px 0 24px}
+
+p{color:#45596a;margin:0}
+.intro p{font-size:clamp(16px,1.28vw,19px);line-height:1.9;max-width:37vw}
+.github{margin-top:32px;border-radius:6px;color:white;background:var(--ink);gap:12px;padding:12px 21px;width:fit-content;font-weight:500}
+.github:hover{background:#235177;color:white}
+.github svg:last-child{margin-left:10px;width:17px}
+section{scroll-margin-top:24px}h2{font:600 27px/1.35 Georgia,"Songti SC","SimSun",serif;margin:42px 0 30px}
+.links{display:flex;align-items:baseline;gap:24px}
+.orcid{font-weight:600}
+.intro .topic{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.intro p{max-width:min(36vw,465px)}
+.intro p:not(.topic) + p{margin-top:12px}
+.intro{padding:40px 0}
+h1{font-size:clamp(70px,6.5vw,98px);letter-spacing:.02em;font-family:"STSong","SimSun",serif;font-weight:bold}
+:lang(en) h1{font:normal min(6.2vw,88px)/1 Georgia,serif;letter-spacing:-.06em}
+article{border-top:1px solid var(--rule);display:grid;grid-template-columns:12% 1fr;padding:23px 0}
+time{font:20px/1.5 Georgia;color:#af4828}
+h3{font:600 19px/1.55 Georgia,"Microsoft YaHei",serif;margin:0 0 6px}
+h3 a{display:inline}
+article p{font-size:15px}
+.venue{color:#576f82;font-style:italic;margin-top:4px}
+#blog article{grid-template-columns:max(160px,17%) 1fr}
+#awards{margin-bottom:48px}
+#education article{grid-template-columns:max(160px,17%) 1fr}
+.history{margin-top:6px;font-size:14px;color:#596f80}
+@media(max-width:1120px){nav{gap:16px;font-size:14px}}
+@media(max-width:530px){nav a:first-child{display:none}nav a{font-size:clamp(11px,3.4vw,14px)}}
+footer{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#617384}
+small{display:block;letter-spacing:.5px}
+
+
+
+footer{border-top:1px solid var(--rule);padding:22px 0 32px}
+@media(max-width:960px){
+header{height:auto;flex-wrap:wrap;padding:16px 0;position:relative;gap:18px}
+nav{width:100%;justify-content:space-between;font-size:14px;gap:5px}
+nav button{position:absolute;right:0;top:23px;padding-left:14px}
+nav a.active:after{bottom:-16px}
+.hero{display:block;padding-top:54px}
+.intro p{max-width:100%}
+canvas{position:relative;display:block;right:auto;width:110%;margin:0 -5%;height:48vw}
+.intro{padding:0}
+article{display:block;padding:18px 0}
+h3{margin-top:5px}
+h2{margin:30px 0 18px}
+h1,:lang(en) h1{font-size:15vw}
+.intro .topic{font-size:19px}
+.github{margin-top:22px}
+}

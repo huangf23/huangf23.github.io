@@ -3,81 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄冯 Feng Huang · 个人学术主页</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#132e49;--paper:#faf9f4;--accent:#dd592f;--rule:#d5d9d8}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
-header,main,footer{width:min(86%,1230px);margin:auto}
-header,nav,footer,.brand,a,button,.label{display:flex;align-items:center}
-header,footer{justify-content:space-between}
-header{height:90px;border-bottom:1px solid var(--rule)}
-a,button{cursor:pointer;color:inherit;text-decoration:none;transition:color .2s}
-a:hover,button:hover{color:var(--accent)}
-button{border:0;background:none;padding:0;font:inherit;gap:7px}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.brand{font:bold 25px Georgia;letter-spacing:-1px;gap:12px}
-.brand svg{width:40px;height:40px;stroke-width:2.6}
-nav{gap:clamp(20px,3vw,48px);font-size:15px}
-nav a{position:relative}
-nav a.active:after{content:"";position:absolute;bottom:-9px;width:100%;height:2px;background:var(--accent)}
-nav button{border-left:1px solid var(--rule);padding-left:25px}
-.hero{position:relative;display:flex;align-items:center;min-height:clamp(470px,40vw,590px);border-bottom:1px solid var(--rule)}
-canvas{position:absolute;width:65%;height:92%;right:-3%;bottom:0;z-index:-1}
-.label{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:2.6px;gap:14px}
-.label:before{content:"";background:var(--accent);width:36px;height:2px}
-h1{font:normal clamp(76px,8.1vw,122px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em;margin:20px 0 24px}
+<link rel="stylesheet" href="site.css">
 
-p{color:#45596a;margin:0}
-.intro p{font-size:clamp(16px,1.28vw,19px);line-height:1.9;max-width:37vw}
-.github{margin-top:32px;border-radius:6px;color:white;background:var(--ink);gap:12px;padding:12px 21px;width:fit-content;font-weight:500}
-.github:hover{background:#235177;color:white}
-.github svg:last-child{margin-left:10px;width:17px}
-section{scroll-margin-top:24px}h2{font:600 27px/1.35 Georgia,"Songti SC","SimSun",serif;margin:42px 0 30px}
-.links{display:flex;align-items:baseline;gap:24px}
-.orcid{font-weight:600}
-.intro .topic{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:10px}
-.intro p{max-width:min(36vw,465px)}
-.intro p:not(.topic) + p{margin-top:12px}
-.intro{padding:40px 0}
-h1{font-size:clamp(70px,6.5vw,98px);letter-spacing:.02em;font-family:"STSong","SimSun",serif;font-weight:bold}
-:lang(en) h1{font:normal min(6.2vw,88px)/1 Georgia,serif;letter-spacing:-.06em}
-article{border-top:1px solid var(--rule);display:grid;grid-template-columns:12% 1fr;padding:23px 0}
-time{font:20px/1.5 Georgia;color:#af4828}
-h3{font:600 19px/1.55 Georgia,"Microsoft YaHei",serif;margin:0 0 6px}
-h3 a{display:inline}
-article p{font-size:15px}
-.venue{color:#576f82;font-style:italic;margin-top:4px}
-#awards{margin-bottom:48px}
-#education article{grid-template-columns:max(160px,17%) 1fr}
-.history{margin-top:6px;font-size:14px;color:#596f80}
-@media(max-width:1000px){nav{gap:16px;font-size:14px}}
-@media(max-width:460px){nav a:first-child{display:none}nav a{font-size:clamp(12px,3.5vw,14px)}}
-footer{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#617384}
-small{display:block;letter-spacing:.5px}
-
-
-
-footer{border-top:1px solid var(--rule);padding:22px 0 32px}
-@media(max-width:850px){
-header{height:auto;flex-wrap:wrap;padding:16px 0;position:relative;gap:18px}
-nav{width:100%;justify-content:space-between;font-size:14px;gap:5px}
-nav button{position:absolute;right:0;top:23px;padding-left:14px}
-nav a.active:after{bottom:-16px}
-.hero{display:block;padding-top:54px}
-.intro p{max-width:100%}
-canvas{position:relative;display:block;right:auto;width:110%;margin:0 -5%;height:48vw}
-.intro{padding:0}
-article{display:block;padding:18px 0}
-h3{margin-top:5px}
-h2{margin:30px 0 18px}
-h1,:lang(en) h1{font-size:15vw}
-.intro .topic{font-size:19px}
-.github{margin-top:22px}
-}
-</style>
 <header id="top">
 <a href="#top" class="brand"><svg viewBox="0 0 40 40"><path d="M4 31 17 7l13 24H4Zm12 0L28 12l10 19H16Z"/><circle cx="6" cy="10" r="3.5" fill="#dd592f" stroke="none"/></svg>Feng Huang</a>
-<nav><a href="#top" class="active" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#education" data-en="Education">教育背景</a><a href="#papers" data-en="Papers">论文发表</a><a href="#awards" data-en="Honors">荣誉奖励</a>
+<nav><a href="#top" class="active" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#education" data-en="Education">教育背景</a><a href="#papers" data-en="Papers">论文发表</a><a href="#blog" data-en="Blog">博客</a><a href="#awards" data-en="Honors">荣誉奖励</a>
 <button id="language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button></nav>
 </header>
 <main>
@@ -85,8 +15,8 @@ h1,:lang(en) h1{font-size:15vw}
 <div class="intro"><div class="label">ACADEMIC HOMEPAGE</div>
 <h1 data-en="Feng Huang">黄冯</h1>
 <p class="topic" data-en="Emergency Management and National Security">应急管理与国家安全</p>
-<p data-en="In emergency management, I focus on disaster risk in a changing climate and on how disasters and accidents are investigated and assessed.">在应急管理领域，我尤其关注气候变化背景下的灾害风险，以及灾害和事故的调查与评估。</p>
-<p data-en="I study AI safety from a national security perspective, focusing on how to align AI systems with human values and on the information security risks posed by AI.">在科技安全领域，我从国家安全视角研究人工智能安全，重点关注人工智能的价值对齐问题及其应用带来的信息安全风险。</p>
+<p data-en="I study disaster risk in a changing climate and how disasters and accidents are investigated and assessed.">我研究气候变化下的灾害风险，以及灾害与事故的调查评估。</p>
+<p data-en="I also study AI value alignment and the information security risks of AI use.">我也关注人工智能的价值对齐问题，以及 AI 应用带来的信息安全风险。</p>
 <div class="links"><a class="github" href="https://github.com/huangf23"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3 3 3.5 1 8.7-4.3 9.3.5.4.8 1.2.8 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="orcid" href="https://orcid.org/0009-0006-9587-8925">ORCID ↗</a></div></div>
 <canvas aria-hidden="true"></canvas>
 </section>
@@ -136,6 +66,14 @@ h1,:lang(en) h1{font-size:15vw}
 <p>Zheng Li, <strong>Feng Huang</strong>, Lida Huang, Hui Zhang, Changqing Hu, Zilong Yang, Yanbo Zhang, Jiakun Dai, Tao Chen</p>
 <p class="venue">8th Asian Conference on Artificial Intelligence Technology (ACAIT) · 1548–1551</p>
 </div></article>
+</section>
+<section id="blog">
+<h2 data-en="Blog">博客</h2>
+<article>
+<time datetime="2026-12-18">2026.12.18</time>
+<div><h3><a href="rainfall.html" data-en="A storm was forecast. How could the risk still be missed? →">预报到了暴雨，为什么还会漏掉风险？ →</a></h3>
+<p data-en="A research note on what rainfall forecasts can tell emergency managers about the most dangerous hour of a storm.">两份预报都报对了总雨量，却只有一份抓住了最危险的一小时。</p></div>
+</article>
 </section>
 <section id="awards">
 <h2 data-en="Honors &amp; Awards">荣誉奖励</h2>
@@ -191,10 +129,12 @@ markSection()
 const items=document.querySelectorAll('[data-en]')
 items.forEach(el=>el.dataset.zh=el.innerHTML)
 function setLanguage(en){
+ try{sessionStorage.setItem('language',en?'en':'zh')}catch{}
  document.documentElement.lang=en?'en':'zh-CN'
  document.title='黄冯 Feng Huang · '+(en?'Academic Homepage':'个人学术主页')
  items.forEach(el=>el.innerHTML=en?el.dataset.en:el.dataset.zh)
 }
 document.querySelector('#language').onclick=()=>setLanguage(document.documentElement.lang!=='en')
+try{if(sessionStorage.getItem('language')==='en')setLanguage(true)}catch{}
 </script>
 </html>
