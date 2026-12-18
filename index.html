@@ -5,9 +5,15 @@
 <title>黄冯 Feng Huang · 个人学术主页</title>
 <link rel="stylesheet" href="site.css">
 
-<header id="top">
+<body id="top">
+<header>
 <a href="#top" class="brand"><svg viewBox="0 0 40 40"><path d="M4 31 17 7l13 24H4Zm12 0L28 12l10 19H16Z"/><circle cx="6" cy="10" r="3.5" fill="#dd592f" stroke="none"/></svg>Feng Huang</a>
-<nav><a href="#top" class="active" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#education" data-en="Education">教育背景</a><a href="#papers" data-en="Papers">论文发表</a><a href="blog/" data-en="Blog">博客</a><a href="#awards" data-en="Honors">荣誉奖励</a>
+<nav>
+<a href="#research" class="active" data-en="About">关于我</a>
+<a href="#education" data-en="Education">教育背景</a>
+<a href="#papers" data-en="Papers">论文发表</a>
+<a href="#awards" data-en="Honors">荣誉奖励</a>
+<a href="blog/" class="blog-link" data-en="Blog">博客</a>
 <button id="language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button></nav>
 </header>
 <main>
@@ -113,11 +119,26 @@ function draw(){
  ctx.globalCompositeOperation='source-over'
 }
 new ResizeObserver(draw).observe(canvas)
+const header=document.querySelector('header')
+const links=[...document.querySelectorAll('nav a[href^="#"]')]
+const sections=links.map(link=>document.querySelector(link.hash))
 function markSection(){
- if(location.hash==='#blog'){location.replace('blog/');return}
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#top')))
+ const threshold=header.offsetHeight+32
+ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+ const current=atEnd?sections.length-1:Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=threshold))
+ links.forEach((link,i)=>{
+  link.classList.toggle('active',i===current)
+  if(i===current)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
 }
-window.addEventListener('hashchange',markSection)
+function checkBlogLink(){
+ if(location.hash==='#blog')location.replace('blog/')
+}
+window.addEventListener('hashchange',checkBlogLink)
+window.addEventListener('scroll',markSection,{passive:true})
+new ResizeObserver(markSection).observe(document.querySelector('main'))
+checkBlogLink()
 markSection()
 const items=document.querySelectorAll('[data-en]')
 items.forEach(el=>el.dataset.zh=el.innerHTML)
@@ -130,4 +151,5 @@ function setLanguage(en){
 document.querySelector('#language').onclick=()=>setLanguage(document.documentElement.lang!=='en')
 try{if(sessionStorage.getItem('language')==='en')setLanguage(true)}catch{}
 </script>
+</body>
 </html>
